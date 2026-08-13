@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Attendance System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">🤖 AI Attendance</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#attendance">Attendance</a>
+    <a href="#students">Students</a>
+    <a href="#report">Report</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <p class="tag">SMART CAMPUS SOLUTION</p>
+    <h1>AI-Based Attendance System</h1>
+    <p>Demo website for automatic student attendance using face-recognition workflow.</p>
+    <button onclick="goTo('attendance')">Start Attendance</button>
+  </div>
+</section>
+
+<section id="attendance" class="section">
+  <h2>Face Recognition Attendance</h2>
+  <div class="grid">
+    <div class="card camera-card">
+      <div id="camera" class="camera">📷<span>Camera Preview</span></div>
+      <div class="actions">
+        <button onclick="startCamera()">Start Camera</button>
+        <button onclick="recognizeStudent()">Recognize Student</button>
+      </div>
+      <p id="cameraStatus" class="message">Camera is not started.</p>
+    </div>
+
+    <div class="card">
+      <h3>Student Details</h3>
+      <div class="detail"><span>Name</span><strong id="name">---</strong></div>
+      <div class="detail"><span>Register Number</span><strong id="reg">---</strong></div>
+      <div class="detail"><span>Date</span><strong id="date">---</strong></div>
+      <div class="detail"><span>Time</span><strong id="time">---</strong></div>
+      <div class="status"><span>Status</span><strong id="status">Not Marked</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="students" class="section alt">
+  <h2>Student List</h2>
+  <div class="card">
+    <form id="studentForm">
+      <input id="studentName" placeholder="Student Name" required>
+      <input id="studentReg" placeholder="Register Number" required>
+      <button type="submit">Add Student</button>
+    </form>
+    <div id="studentList" class="student-list"></div>
+  </div>
+</section>
+
+<section id="report" class="section">
+  <h2>Attendance Report</h2>
+  <div class="summary">
+    <div><span>Total</span><strong id="total">0</strong></div>
+    <div><span>Present</span><strong id="present">0</strong></div>
+  </div>
+  <div class="table-wrap card">
+    <table>
+      <thead><tr><th>Name</th><th>Register No</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody id="reportBody"></tbody>
+    </table>
+  </div>
+  <button class="danger" onclick="clearReport()">Clear Attendance</button>
+</section>
+</main>
+
+<footer>© 2026 AI-Based Attendance System | Student Project Demo</footer>
+<script src="script.js"></script>
+</body>
+</html>
